@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="pt-BR" style="scroll-behavior: smooth;">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 Lunas - Por Vanessa Prudêncio</title>
+    
+    <!-- Tailwind CSS CDN --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=Playfair+Display:wght@400;500;700&display=swap" rel="stylesheet">
+    
+    <!-- Estilos Personalizados --><style>
+        :root {
+            --preto: #000000;
+            --dourado: #B8860B;
+            --dourado-claro: #D4AF37;
+            --lilas: #B29DD9;
+            --off-white: #FAF8F5;
+            --rosa-claro: #FADDE1; /* Tom de rosa da imagem de fundo */
+            --rosa-medio: #E8B9C1;
+            --rosa-escuro: #D0808F;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--off-white); /* Fundo padrão mais claro */
+            color: var(--preto);
+        }
+
+        /* Fontes */
+        .font-serif {
+            font-family: 'Playfair Display', serif;
+        }
+        .font-sans {
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* Botões em Gradiente */
+        .btn-gradient {
+            background-image: linear-gradient(to right, var(--lilas), var(--dourado));
+            color: var(--preto);
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* rounded-full */
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        .btn-gradient:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .btn-gradient-outline {
+            background-color: transparent;
+            border: 2px solid var(--dourado);
+            color: var(--dourado);
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 9999px; /* rounded-full */
+            transition: all 0.3s ease;
+        }
+        .btn-gradient-outline:hover {
+            background-color: var(--dourado);
+            color: var(--preto);
+            transform: scale(1.05);
+        }
+
+        /* Header Fixo com Sombra */
+        #main-header {
+            transition: all 0.3s ease;
+            background-color: var(--off-white); /* Cor inicial do header */
+        }
+        .header-scrolled {
+            background-color: var(--off-white);
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* Seção 1 - Abertura com imagem de fundo */
+        #inicio {
+            background-image: url('https://i.ibb.co/Ld8WbNxB/hero-background.jpg');
+            background-size: cover;
+            background-position: center;
+            position: relative;
+            color: var(--preto); /* Ajusta a cor do texto para ser legível sobre o fundo claro */
+        }
+        #inicio::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(to bottom, rgba(255,255,255,0.0) 0%, rgba(255,255,255,0.1) 100%); /* Sutil gradiente para o texto */
+        }
+        #inicio h1 {
+            color: var(--preto); /* Garante que o título principal seja preto */
+        }
+        #inicio p {
+            color: var(--preto); /* Garante que os parágrafos sejam pretos */
+        }
+        #inicio .bg-white\/5 { /* Ajusta a caixa de texto emocional */
+            background-color: rgba(255, 255, 255, 0.6); /* Mais visível */
+            backdrop-filter: blur(8px);
+            color: var(--preto);
+        }
+        #inicio .bg-white\/5 p {
+            color: var(--preto);
+        }
+        #inicio .bg-white\/5 .font-serif {
+            color: var(--preto);
+        }
+
+
+        /* Cor de fundo para seções alternadas (anteriormente section-dark) */
+        .section-colored {
+            background-color: var(--rosa-claro); /* Nova cor para seções antes pretas */
+            color: var(--preto); /* Texto preto */
+        }
+        
+        .section-colored h2, .section-colored h3 {
+            color: var(--preto);
+        }
+
+
+        /* Ajuste para ancora do header */
+        section[id] {
+            scroll-margin-top: 100px; /* Altura do header */
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- ===== HEADER ===== --><header id="main-header" class="fixed top-0 left-0 right-0 z-50 w-full py-3 sm:py-4 px-4 sm:px-6 md:px-12">
+        <div class="container mx-auto flex justify-between items-center">
+            <!-- Logo --><a href="#inicio" class="font-serif text-lg sm:text-xl md:text-2xl font-bold">
+                12 Lunas <span class="font-sans text-xs sm:text-sm font-light">• by Vanessa Prudêncio</span>
+            </a>
+
+            <!-- Menu Desktop --><nav class="hidden lg:flex items-center space-x-4 sm:space-x-6">
+                <a href="#inicio" class="text-sm hover:text-gray-500 transition-colors">Início</a>
+                <a href="#programa" class="text-sm hover:text-gray-500 transition-colors">O Programa</a>
+                <a href="#resultados" class="text-sm hover:text-gray-500 transition-colors">Resultados</a>
+                <a href="#vanessa" class="text-sm hover:text-gray-500 transition-colors">Vanessa Prudêncio</a>
+                <a href="#perguntas" class="text-sm hover:text-gray-500 transition-colors">Perguntas</a>
+            </nav>
+
+          <!-- CTA Header --><a href="https://loja.infinitepay.io/vanessaprudenciosevenda/vnm4331-docelunas" target="_blank" class="btn-gradient hidden sm:inline-block text-sm px-4 py-2">
+                 Quero entrar no 12 Lunas agora
+            </a>
+            
+            <!-- Menu Mobile (Versão compacta para mobile) --><div class="lg:hidden">
+                <a href="#entrar-agora" class="btn-gradient text-sm px-3 py-2">
+                    💫 Entrar
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+
+        <!-- ===== SEÇÃO 1: ABERTURA ===== --><section id="inicio" class="min-h-screen flex items-center justify-center pt-24 sm:pt-32 pb-16 sm:pb-20 px-4 sm:px-6">
+            <div class="container mx-auto text-center max-w-3xl relative z-10"> <!-- Conteúdo sobre a imagem --><h1 class="font-serif text-3xl sm:text-4xl md:text-6xl font-bold leading-tight mb-4 sm:mb-6">
+                    🌙 Você <span class="text-[--rosa-escuro]">não precisa ser forte o tempo todo</span> pra vencer.
+                </h1>
+                <p class="text-base sm:text-lg md:text-xl mb-6 sm:mb-8 max-w-2xl mx-auto px-2 sm:px-0">
+                    O 12 Lunas é uma jornada de 12 meses criada por Vanessa Prudêncio, para mulheres que desejam reconectar força e suavidade, razão e emoção sem perder a ambição.
+                </p>
+                <div class="bg-white/5 backdrop-blur-sm p-6 rounded-lg mb-10 max-w-xl mx-auto">
+                    <p class="text-md md:text-lg mb-4">
+                        Se você sente que carrega o mundo sozinha, que vive em alerta o tempo inteiro e mesmo assim ainda sente um vazio…
+                        é porque chegou a hora de se reconectar com você mesma.
+                    </p>
+                    <p class="font-serif text-xl">
+                         A vida não pede perfeição. Pede presença.
+                    </p>
+                </div>
+             <a href="https://loja.infinitepay.io/vanessaprudenciosevenda/vnm4331-docelunas" target="_blank" class="btn-gradient text-lg px-10 py-4">
+                     Entrar no 12 Lunas agora
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== SEÇÃO 2: O QUE É ===== --><section id="programa" class="py-20 md:py-32 px-6">
+            <div class="container mx-auto max-w-4xl text-center">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">
+                    🌕 12 Luas, 12 meses, 12 versões de você mesma.
+                </h2>
+                <p class="text-lg text-gray-700 mb-12">
+                    Um programa de transformação emocional e estratégica, onde a cada mês você vive uma fase do seu ciclo com intenção, clareza e autoconfiança.
+                </p>
+
+                <div class="bg-white shadow-lg rounded-lg p-6 sm:p-8 md:p-12 text-left grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8 mb-8 sm:mb-12">
+                    <div>
+                        <h3 class="font-serif text-xl sm:text-2xl font-bold mb-4 sm:mb-6">Você vai receber:</h3>
+                        <ul class="space-y-3 sm:space-y-4 text-gray-700">
+                            <li class="flex items-start">
+                                <span class="text-lg sm:text-xl mr-2 sm:mr-3">✔️</span>
+                                <span class="text-sm sm:text-base">1 mentoria mensal com Vanessa Prudêncio</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-xl mr-3">✔️</span>
+                                <span>Acesso ao Instagram VIP das Lunas (com conteúdos semanais e práticas mão na massa)</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-xl mr-3">✔️</span>
+                                <span>Exercícios de autogestão emocional e energia feminina</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-xl mr-3">✔️</span>
+                                <span>Diário Lunar digital para monitorar emoções e intenções</span>
+                            </li>
+                            <li class="flex items-start">
+                                <span class="text-xl mr-3">✔️</span>
+                                <span>Suporte e comunidade com outras mulheres na mesma jornada</span>
+                            </li>
+                        </ul>
+                        <p class="font-serif text-xl md:text-2xl italic text-gray-700 mt-8">
+                            "Não é terapia. É um processo de reconexão com a mulher que você esqueceu de ser."
+                        </p>
+                    </div>
+                    <div>
+                        <img src="https://i.ibb.co/ZpLsryGD/essa.jpg" alt="Mulher em momento de reflexão" class="w-full h-auto">
+                    </div>
+                </div>
+
+             <a href="https://loja.infinitepay.io/vanessaprudenciosevenda/vnm4331-docelunas" target="_blank" class="btn-gradient text-lg px-10 py-4">
+                     Quero me inscrever agora
+                </a>
+            </div>
+        </section>
+
+        <!-- ===== SEÇÃO 3: PARA QUEM É ===== --><section id="para-quem" class="py-20 md:py-32 px-6 bg-[--lilas]/5">
+            <div class="container mx-auto max-w-4xl">
+                <div class="text-center mb-12">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-4">
+                        Esse movimento é pra você se identificar
+                    </h2>
+                    <p class="text-lg text-gray-600">(não pra todo mundo).</p>
+                </div>
+                
+                <ul class="space-y-6 max-w-2xl mx-auto mb-10">
+                    <li class="flex items-center bg-white p-5 rounded-lg shadow-sm">
+                        <span class="text-2xl mr-4">✔️</span>
+                        <span class="text-gray-700">Mulheres empreendedoras ou líderes que cuidam de tudo e de todos, menos de si mesmas.</span>
+                    </li>
+                    <li class="flex items-center bg-white p-5 rounded-lg shadow-sm">
+                        <span class="text-2xl mr-4">✔️</span>
+                        <span class="text-gray-700">Profissionais que sentem falta de propósito e ritmo emocional.</span>
+                    </li>
+                    <li class="flex items-center bg-white p-5 rounded-lg shadow-sm">
+                        <span class="text-2xl mr-4">✔️</span>
+                        <span class="text-gray-700">Mães, mulheres e empresárias que desejam suavizar sem perder o poder.</span>
+                    </li>
+                    <li class="flex items-center bg-white p-5 rounded-lg shadow-sm">
+                        <span class="text-2xl mr-4">✔️</span>
+                        <span class="text-gray-700">Quem quer voltar a sentir leveza sem culpa e planejar a vida com consciência.</span>
+                    </li>
+                </ul>
+
+                <p class="font-serif text-center text-xl md:text-2xl text-black">
+                     Você não precisa escolher entre crescer e viver com leveza. O 12 Lunas te ensina a fazer os dois.
+                </p>
+            </div>
+        </section>
+
+        <!-- ===== SEÇÃO 5: SOBRE VANESSA ===== --><section id="vanessa" class="py-20 md:py-32 px-6 bg-white">
+            <div class="container mx-auto max-w-5xl grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <img src="https://i.ibb.co/qFdKRXWg/LA6325-Muttua-Mulher-jun2025-74.jpg" 
+                         alt="Vanessa Prudêncio, fundadora do Ecossistema Muttua" 
+                         class="rounded-lg shadow-xl w-full h-auto object-cover"
+                         onerror="this.src='https://placehold.co/600x700/D0808F/FAF8F5?text=Vanessa+Prudencio'"> <!-- Placeholder com nova cor --></div>
+                <div class="md:pl-8">
+                    <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">
+                        A força por trás do movimento Muttua.
+                    </h2>
+                    <p class="text-gray-700 text-lg mb-6">
+                        Vanessa Prudêncio é mentora, estrategista de marketing e criadora dos métodos Se Vender é Poder e Ruptura é Decisão.
+                    </p>
+                    <p class="text-gray-700 text-lg mb-8">
+                        Fundadora da Muttua, lidera um ecossistema de mulheres que decidiram viver com propósito, prosperar com consciência e crescer com equilíbrio.
+                    </p>
+                    <div class="border-l-4 border-[--dourado] pl-6">
+                        <p class="font-serif text-xl md:text-2xl text-black italic">
+                            “O 12 Lunas não é sobre aprender algo novo, é sobre lembrar quem você sempre foi.”
+                        </p>
+                        <p class="mt-2 text-gray-600">— Vanessa Prudêncio</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SEÇÃO 6: CONSELHO DAS 10 ===== --><section id="conselho" class="relative py-20 md:py-32 px-6 bg-gray-900 overflow-hidden">
+            <!-- Imagem de fundo com overlay -->
+            <div class="absolute inset-0 w-full h-full">
+                <img src="https://i.ibb.co/t6dp5bZ/Design-sem-nome-2.png" alt="Vanessa Prudêncio" class="w-full h-full object-cover opacity-65">
+            </div>
+            <div class="absolute inset-0 bg-gradient-to-b from-gray-900/50 via-gray-900/60 to-gray-900/70"></div>
+
+            <div class="container mx-auto max-w-5xl relative z-10">
+                <div class="text-center mb-16">
+                    <p class="text-[--dourado] uppercase tracking-wider mb-4 font-medium">Sua evolução completa</p>
+                    <h2 class="font-serif text-5xl md:text-7xl font-bold mb-6 text-white leading-tight">
+                        Do autoconhecimento<br class="hidden md:block"> à ação estratégica
+                    </h2>
+                    <div class="w-32 h-1 bg-gradient-to-r from-[--dourado] to-[--dourado]/50 mx-auto mb-8"></div>
+                    <p class="text-xl text-gray-300 max-w-3xl mx-auto font-light">
+                        Uma jornada completa de transformação em dois momentos poderosos.
+                    </p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 mb-16">
+                    <!-- Card 1 -->
+                    <div class="bg-[--off-white] p-8 rounded-2xl shadow-2xl border border-[--rosa-claro] hover:shadow-2xl hover:scale-[1.02] transition-all duration-300">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 bg-[--rosa-escuro] rounded-xl flex items-center justify-center text-white font-bold mr-4 shadow-lg">
+                                <span class="text-3xl">1</span>
+                            </div>
+                            <h3 class="font-serif text-3xl font-bold text-gray-900">12 Lunas</h3>
+                        </div>
+                        <p class="text-gray-700 mb-8 text-lg">
+                            A base emocional da sua transformação. Um programa online de 12 meses para reconexão e autoconhecimento.
+                        </p>
+                        <ul class="space-y-6">
+                            <li class="flex items-center">
+                                <div class="w-1.5 h-6 bg-[--rosa-escuro] rounded-full mr-4"></div>
+                                <span class="text-gray-700 text-lg">Reconexão com sua essência</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-1.5 h-6 bg-[--rosa-escuro] rounded-full mr-4"></div>
+                                <span class="text-gray-700 text-lg">Desenvolvimento emocional</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-1.5 h-6 bg-[--rosa-escuro] rounded-full mr-4"></div>
+                                <span class="text-gray-700 text-lg">Base para crescimento sustentável</span>
+                            </li>
+                        </ul>
+                    </div>
+                    
+                    <!-- Card 2 -->
+                    <div class="bg-[#1A1F2C] p-8 rounded-2xl shadow-2xl border border-[--dourado] hover:shadow-2xl hover:scale-[1.02] transition-all duration-300">
+                        <div class="flex items-center mb-8">
+                            <div class="w-16 h-16 bg-[--dourado] rounded-xl flex items-center justify-center text-[#1A1F2C] font-bold mr-4 shadow-lg">
+                                <span class="text-3xl">2</span>
+                            </div>
+                            <h3 class="font-serif text-3xl font-bold text-[--dourado]">Conselho das 10</h3>
+                        </div>
+                        <p class="text-white mb-8 text-lg">
+                            Uma imersão presencial transformadora para empresárias prontas para escalar com consciência.
+                        </p>
+                        <ul class="space-y-6">
+                            <li class="flex items-center">
+                                <div class="w-1.5 h-6 bg-[--dourado] rounded-full mr-4"></div>
+                                <span class="text-white text-lg">Estratégias de posicionamento</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-1.5 h-6 bg-[--dourado] rounded-full mr-4"></div>
+                                <span class="text-white text-lg">Metodologias de crescimento</span>
+                            </li>
+                            <li class="flex items-center">
+                                <div class="w-1.5 h-6 bg-[--dourado] rounded-full mr-4"></div>
+                                <span class="text-white text-lg">Ruptura e decisão estratégica</span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 max-w-3xl mx-auto px-4 sm:px-0">
+                    <a href="https://loja.infinitepay.io/vanessaprudenciosevenda/vnm4331-docelunas" target="_blank" class="relative overflow-hidden text-white px-6 sm:px-10 py-4 sm:py-6 text-center flex-1 flex items-center justify-center rounded-full transition-all shadow-2xl hover:shadow-2xl hover:scale-105 text-base sm:text-lg font-bold">
+                        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://i.ibb.co/kggHG8tD/5898436.jpg'); filter: brightness(0.8);"></div>
+                        <span class="relative z-10">Começar minha jornada no 12 Lunas</span>
+                    </a>
+                    <a href="https://wa.me/5561981928606?text=Quero%20conhecer%20o%20conselho%20das%2010" target="_blank" class="relative overflow-hidden text-white px-10 py-6 text-center flex-1 flex items-center justify-center rounded-full transition-all shadow-2xl hover:shadow-2xl hover:scale-105 text-lg font-bold">
+                        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('https://i.ibb.co/Mxs512NR/Captura-de-tela-2025-11-06-222850.png'); filter: brightness(0.9);"></div>
+                        <span class="relative z-10">Conhecer o Conselho das 10</span>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- ===== SEÇÃO 7: OFERTA FINAL ===== --><section id="entrar-agora" class="py-20 md:py-32 px-6 bg-[--off-white]">
+            <div class="container mx-auto max-w-3xl text-center">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-6">
+                    A próxima lua começa agora 🌙
+                </h2>
+                <p class="text-lg text-gray-700 mb-8">
+                    Durante 7 dias apenas, as inscrições estão abertas para a nova turma do 12 Lunas.
+                </p>
+
+                <div class="bg-white shadow-xl rounded-lg p-8 md:p-12 mb-10 max-w-md mx-auto">
+                    <div class="mb-4">
+                        <p class="text-gray-600 line-through text-lg">De R$ 299 por mês</p>
+                        <div class="flex items-center justify-center gap-3">
+                            <p class="font-serif text-4xl font-bold text-[--dourado]">R$ 229</p>
+                            <div class="bg-[--rosa-escuro] text-white px-3 py-1 rounded-full text-sm font-bold">
+                                24% OFF
+                            </div>
+                        </div>
+                        <p class="text-gray-600 mt-2">pode parcelar em até 12x</p>
+                    </div>
+                    <div class="w-full h-px bg-gray-200 mb-6"></div>
+                    <p class="font-serif text-lg text-black">
+                         Acesso imediato + bônus de boas-vindas: <br> <strong>Planner Ciclos de Poder.</strong>
+                    </p>
+                </div>
+
+                <a href="https://loja.infinitepay.io/vanessaprudenciosevenda/vnm4331-docelunas" target="_blank" class="btn-gradient text-xl px-12 py-5 shadow-2xl">
+                 Entrar no 12 Lunas agora
+             </a>
+                
+                <div class="mt-10 text-center">
+                    <p class="font-bold text-red-600 bg-red-100 border border-red-600 rounded-lg p-4 inline-block">
+                        ⚠️ Vagas limitadas!
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Perguntas (Placeholder) --><section id="perguntas" class="py-20 md:py-32 px-6 bg-gray-100">
+             <div class="container mx-auto max-w-3xl text-center">
+                <h2 class="font-serif text-4xl md:text-5xl font-bold mb-10">
+                    Perguntas Frequentes
+                </h2>
+                <div class="space-y-4 text-left">
+                    <!-- Pergunta 1 --><details class="bg-white p-6 rounded-lg shadow-sm">
+                        <summary class="font-serif text-xl font-medium cursor-pointer">Como funciona o acesso?</summary>
+                        <p class="text-gray-700 mt-4">Assim que sua inscrição for confirmada, você receberá o contato do nosso time para acesso.</p>
+                    </details>
+                    <!-- Pergunta 2 --><details class="bg-white p-6 rounded-lg shadow-sm">
+                        <summary class="font-serif text-xl font-medium cursor-pointer">Os encontros ao vivo ficam gravados?</summary>
+                        <p class="text-gray-700 mt-4">Os encontros em grupo ficarão sempre gravados</p>
+                    </details>
+                    <!-- Pergunta 3 --><details class="bg-white p-6 rounded-lg shadow-sm">
+                        <summary class="font-serif text-xl font-medium cursor-pointer">É um curso ou terapia?</summary>
+                        <p class="text-gray-700 mt-4">O 12 Lunas não é terapia e não substitui acompanhamento psicológico. É um programa de desenvolvimento pessoal e autogestão emocional focado em reconectar você com sua força e intuição, usando ferramentas estratégicas e emocionais.</p>
+                    </details>
+                </div>
+             </div>
+        </section>
+
+    </main>
+
+    <!-- ===== FOOTER ===== --><footer class="section-colored py-12 sm:py-16 px-4 sm:px-6"> <!-- Footer agora com cor clara --><div class="container mx-auto text-center text-gray-700"> <!-- Texto mais escuro para contraste --><p class="font-serif text-xl sm:text-2xl text-black mb-4 sm:mb-6">By Vanessa Prudêncio</p>
+            <div class="flex flex-col sm:flex-row justify-center space-y-3 sm:space-y-0 sm:space-x-6 mb-6 sm:mb-8">
+                <a href="https://www.instagram.com/vanessaprudencio.pro/" target="_blank" class="hover:text-black transition-colors font-medium">Instagram</a>
+                <a href="https://wa.me/5561981928606" target="_blank" class="hover:text-black transition-colors font-medium">WhatsApp</a>
+                <a href="mailto:vanessaprudencio139@gmail.com" class="hover:text-black transition-colors font-medium">E-mail de suporte</a>
+            </div>
+            <p class="text-xs sm:text-sm">
+                Copyright © 2025 Vanessa Prudencio • Todos os direitos reservados
+            </p>
+        </div>
+    </footer>
+    
+    <!-- Script para Header Fixo e Cronômetro --><script>
+        // Script para Header Fixo
+        const header = document.getElementById('main-header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('header-scrolled');
+            } else {
+                header.classList.remove('header-scrolled');
+            }
+        });
+
+        // --- Script do Cronômetro ---
+        function startCountdown() {
+            // Define a data final (7 dias a partir de agora)
+            // Você pode alterar esta data para uma data/hora fixa específica
+            const countdownDate = new Date().getTime() + (7 * 24 * 60 * 60 * 1000); 
+
+            const timerElement = document.getElementById('countdown-timer');
+            if (!timerElement) return; // Não executa se o timer não existir
+
+            const daysEl = document.getElementById('days');
+            const hoursEl = document.getElementById('hours');
+            const minutesEl = document.getElementById('minutes');
+            const secondsEl = document.getElementById('seconds');
+
+            const timer = setInterval(function() {
+                const now = new Date().getTime();
+                const distance = countdownDate - now;
+
+                if (distance < 0) {
+                    clearInterval(timer);
+                    // Oculta o timer e mostra mensagem de encerrado
+                    if (timerElement) {
+                        timerElement.innerHTML = "<div class='text-center w-full text-red-600 font-bold font-serif text-2xl'>Oferta Encerrada!</div>";
+                    }
+                    return;
+                }
+
+                // Cálculos
+                const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+                const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+
+                // Formata para ter sempre 2 dígitos
+                const format = (num) => String(num).padStart(2, '0');
+
+                // Atualiza o HTML
+                if (daysEl) daysEl.innerHTML = format(days);
+                if (hoursEl) hoursEl.innerHTML = format(hours);
+                if (minutesEl) minutesEl.innerHTML = format(minutes);
+                if (secondsEl) secondsEl.innerHTML = format(seconds);
+
+            }, 1000);
+        }
+
+        // Inicia o cronômetro quando o DOM estiver pronto
+        document.addEventListener('DOMContentLoaded', startCountdown);
+    </script>
+
+    <!-- Botão fixo do WhatsApp -->
+    <a href="https://wa.me/5561981928606" 
+       class="fixed bottom-6 right-6 z-50 bg-green-500 text-white rounded-full p-4 shadow-lg hover:scale-110 transition-transform duration-300"
+       target="_blank">
+        <svg class="w-8 h-8" fill="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
